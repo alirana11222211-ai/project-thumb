@@ -25,6 +25,8 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* --- Navbar Styles --- */
@@ -52,8 +54,6 @@
       letter-spacing: -0.5px;
     }
 
-    .logo-icon { color: #60a5fa; font-size: 1.8rem; }
-
     .nav-links { display: flex; gap: 24px; }
 
     .nav-btn {
@@ -76,10 +76,12 @@
 
     /* --- Main Content --- */
     main {
+      flex: 1; /* Pushes footer to the bottom */
       max-width: 1000px;
       margin: 40px auto;
       padding: 0 20px;
       text-align: center;
+      width: 100%;
     }
 
     .tab-content { display: none; animation: fadeIn 0.3s ease; }
@@ -140,7 +142,6 @@
 
     #results { display: none; justify-content: center; }
 
-    /* Single Card Style */
     .thumb-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -201,6 +202,47 @@
     .coming-soon-box h2 { font-size: 2rem; margin-bottom: 15px; color: var(--primary); }
     .coming-soon-box p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; }
 
+    /* --- Footer Styles --- */
+    footer {
+      background-color: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .footer-email {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .footer-email:hover { color: var(--primary-hover); text-decoration: underline; }
+
+    .footer-links { display: flex; gap: 20px; margin-top: 10px; }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    .footer-copy { color: #475569; font-size: 0.85rem; margin-top: 10px; }
+
     @media (max-width: 600px) {
       nav { padding: 0 20px; flex-direction: column; height: auto; padding-bottom: 15px; gap: 15px; }
       .search-box { flex-direction: column; }
@@ -213,10 +255,19 @@
   <!-- Navigation Bar -->
   <nav>
     <a href="/" class="logo-container">
-      <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- ⚠️ YOUR LOGO GOES HERE -->
+      <!-- 1. Create a folder named 'static' in your project -->
+      <!-- 2. Put your logo image there (e.g., 'logo.png') -->
+      <!-- 3. Uncomment the img tag below and delete the SVG tag -->
+      
+      <!-- <img src="/static/logo.png" alt="Minderz Logo" style="height: 35px; width: auto;"> -->
+      
+      <!-- Default SVG Icon (Delete this if you use your image logo) -->
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
       </svg>
+      
       minderz.org
     </a>
     
@@ -260,6 +311,22 @@
     </div>
   </main>
 
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p style="color: var(--text-muted); margin-bottom: 5px;">Need help or have a suggestion? Contact us at:</p>
+      <a href="mailto:contact@minderz.org" class="footer-email">contact@minderz.org</a>
+      
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+      
+      <p class="footer-copy">&copy; 2026 Minderz.org. All rights reserved.</p>
+    </div>
+  </footer>
+
   <script>
     // --- Tab Switching Logic ---
     function switchTab(tabId, btnElement) {
@@ -301,7 +368,6 @@
         statusEl.textContent = "";
         resultsEl.style.display = 'flex';
 
-        // ONLY get the Maximum Resolution thumbnail
         const imgUrl = data.thumbnails['maxres'];
         const videoId = data.video_id;
 
@@ -335,7 +401,7 @@
         
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = `thumbnail_${videoId}.jpg`; // Professional filename
+        a.download = `thumbnail_${videoId}.jpg`;
         document.body.appendChild(a);
         a.click();
         a.remove();
