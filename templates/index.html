@@ -3,47 +3,326 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Thumbnail Downloader</title>
+  <title>Minderz.org - YouTube Tools</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 60px auto; padding: 0 16px; text-align: center; }
-    h1 { font-size: 1.8rem; color: #333; }
-    .row { display: flex; gap: 8px; margin-top: 24px; justify-content: center; }
-    input { flex: 1; max-width: 500px; padding: 14px; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; }
-    button { padding: 14px 24px; font-size: 1rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
-    button:disabled { background: #94a3b8; }
-    #status { margin-top: 20px; font-size: 0.95rem; color: #dc2626; }
-    
-    #results { display: none; margin-top: 40px; }
-    .thumb-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
-    .thumb-card img { width: 100%; max-width: 480px; border-radius: 8px; display: block; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: #ccc; }
-    .thumb-header { display: flex; justify-content: space-between; align-items: center; }
-    .btn-download { background: #16a34a; padding: 10px 20px; font-size: 0.9rem; color: white; border: none; border-radius: 8px; cursor: pointer; }
-    .btn-download:hover { background: #15803d; }
+    :root {
+      --bg: #0b1120;
+      --nav-bg: #111827;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --success-hover: #059669;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* --- Navbar Styles --- */
+    nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      color: #60a5fa;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn:hover {
+      color: white;
+      background-color: #1e293b;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    /* --- Main Content --- */
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    /* --- Thumbnail Tool Styles --- */
+    .search-box {
+      display: flex;
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+
+    input {
+      flex: 1;
+      padding: 16px;
+      font-size: 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: white;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    button#search-btn {
+      padding: 16px 32px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button#search-btn:hover { background: var(--primary-hover); }
+
+    #status { color: #f87171; font-weight: bold; margin-bottom: 20px; }
+
+    #results { display: none; flex-direction: column; gap: 30px; align-items: center; }
+
+    .thumb-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 900px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .thumb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .thumb-title { font-size: 1.2rem; font-weight: 600; color: #cbd5e1; }
+    .button-group { display: flex; gap: 10px; }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      transition: all 0.2s;
+    }
+
+    .btn-download { background: var(--success); }
+    .btn-download:hover { background: var(--success-hover); }
+    .btn-copy { background: #475569; }
+    .btn-copy:hover { background: #64748b; }
+
+    .thumb-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      background: #0f172a;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    /* --- Coming Soon Styles --- */
+    .coming-soon-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 60px 40px;
+      max-width: 700px;
+      margin: 40px auto;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    .coming-soon-box h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .coming-soon-box p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; flex-direction: column; height: auto; padding-bottom: 15px; gap: 15px; }
+      .search-box { flex-direction: column; }
+      .thumb-header { flex-direction: column; gap: 15px; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <h1>Download YouTube Thumbnails</h1>
-  <p>Paste a video link to get the highest quality thumbnail instantly.</p>
-  
-  <div class="row">
-    <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=pagbqVa7YMQ" />
-    <button id="go">Get Thumbnails</button>
-  </div>
-  
-  <div id="status"></div>
-  <div id="results"></div>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="/" class="logo-container">
+      <!-- Replace the SVG below with <img src="/static/logo.png" style="height: 35px;"> if you have your logo file -->
+      <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      minderz.org
+    </a>
+    
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="switchTab('thumbnail', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Thumbnail
+      </button>
+      <button class="nav-btn" onclick="switchTab('video', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Video Downloader
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Thumbnail Tab -->
+    <div id="tab-thumbnail" class="tab-content active">
+      <h1>Download YouTube Thumbnails</h1>
+      <p class="subtitle">Get HD, 4K, and SD thumbnails instantly for free.</p>
+      
+      <div class="search-box">
+        <input id="url" type="url" placeholder="Paste YouTube video link here..." />
+        <button id="search-btn">Get Thumbnails</button>
+      </div>
+      
+      <div id="status"></div>
+      <div id="results"></div>
+    </div>
+
+    <!-- Video Downloader Tab (Coming Soon) -->
+    <div id="tab-video" class="tab-content">
+      <div class="coming-soon-box">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <h2>Coming Soon!</h2>
+        <p>We are working hard to bring you a fast, secure, and reliable YouTube Video Downloader. Stay tuned!</p>
+      </div>
+    </div>
+  </main>
 
   <script>
+    // --- Tab Switching Logic ---
+    function switchTab(tabId, btnElement) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      // Remove active state from all buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected tab and highlight button
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    // --- Thumbnail Logic ---
     const urlInput = document.getElementById('url');
-    const goBtn = document.getElementById('go');
+    const searchBtn = document.getElementById('search-btn');
     const statusEl = document.getElementById('status');
     const resultsEl = document.getElementById('results');
 
-    goBtn.addEventListener('click', async () => {
+    urlInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') searchBtn.click();
+    });
+
+    searchBtn.addEventListener('click', async () => {
       const url = urlInput.value.trim();
       if (!url) return;
       
-      goBtn.disabled = true;
+      searchBtn.disabled = true;
       statusEl.textContent = "Fetching thumbnails...";
       resultsEl.style.display = 'none';
       resultsEl.innerHTML = '';
@@ -59,31 +338,42 @@
         if (!res.ok) throw new Error(data.error || 'Failed');
 
         statusEl.textContent = "";
-        resultsEl.style.display = 'block';
+        resultsEl.style.display = 'flex';
 
-        // Render the thumbnails
-        for (const [quality, imgUrl] of Object.entries(data.thumbnails)) {
-          const card = document.createElement('div');
-          card.className = 'thumb-card';
-          
-          card.innerHTML = `
-            <div class="thumb-header">
-              <h3>${quality.toUpperCase()} Quality</h3>
-              <button class="btn-download" onclick="downloadImage('${imgUrl}')">Download</button>
-            </div>
-            <img src="${imgUrl}" alt="${quality} thumbnail" onerror="this.src='https://via.placeholder.com/480x360?text=No+Image+Available'; this.style.opacity='0.5';">
-          `;
-          resultsEl.appendChild(card);
-        }
+        const qualityOrder = [
+          { key: "maxres", name: "Maximum Resolution (HD/4K)" },
+          { key: "sd", name: "Standard Definition (SD)" },
+          { key: "hq", name: "High Quality (HQ)" },
+          { key: "mq", name: "Medium Quality (MQ)" }
+        ];
+
+        qualityOrder.forEach(({ key, name }) => {
+          if (data.thumbnails[key]) {
+            const imgUrl = data.thumbnails[key];
+            const card = document.createElement('div');
+            card.className = 'thumb-card';
+            
+            card.innerHTML = `
+              <div class="thumb-header">
+                <span class="thumb-title">${name}</span>
+                <div class="button-group">
+                  <button class="btn btn-copy" onclick="copyLink('${imgUrl}')">Copy Link</button>
+                  <button class="btn btn-download" onclick="downloadImage('${imgUrl}', '${data.video_id}')">Download</button>
+                </div>
+              </div>
+              <img src="${imgUrl}" alt="${name} thumbnail" onerror="this.parentElement.style.display='none';">
+            `;
+            resultsEl.appendChild(card);
+          }
+        });
       } catch (err) {
         statusEl.textContent = "Error: " + err.message;
       } finally {
-        goBtn.disabled = false;
+        searchBtn.disabled = false;
       }
     });
 
-    // Function to force download directly from YouTube's CDN
-    async function downloadImage(imageUrl) {
+    async function downloadImage(imageUrl, videoId) {
       try {
         const response = await fetch(imageUrl);
         const blob = await response.blob();
@@ -91,15 +381,25 @@
         
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = "youtube_thumbnail.jpg";
+        a.download = `thumbnail_${videoId}.jpg`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         window.URL.revokeObjectURL(blobUrl);
       } catch (error) {
-        // Fallback if CORS blocks the fetch
         window.open(imageUrl, '_blank');
       }
+    }
+
+    function copyLink(url) {
+      navigator.clipboard.writeText(url).then(() => {
+        statusEl.style.color = "#10b981";
+        statusEl.textContent = "Image link copied to clipboard!";
+        setTimeout(() => {
+          statusEl.textContent = "";
+          statusEl.style.color = "#f87171";
+        }, 2000);
+      });
     }
   </script>
 </body>
