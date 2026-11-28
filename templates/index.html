@@ -52,15 +52,9 @@
       letter-spacing: -0.5px;
     }
 
-    .logo-icon {
-      color: #60a5fa;
-      font-size: 1.8rem;
-    }
+    .logo-icon { color: #60a5fa; font-size: 1.8rem; }
 
-    .nav-links {
-      display: flex;
-      gap: 24px;
-    }
+    .nav-links { display: flex; gap: 24px; }
 
     .nav-btn {
       background: transparent;
@@ -77,15 +71,8 @@
       gap: 8px;
     }
 
-    .nav-btn:hover {
-      color: white;
-      background-color: #1e293b;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background-color: rgba(59, 130, 246, 0.1);
-    }
+    .nav-btn:hover { color: white; background-color: #1e293b; }
+    .nav-btn.active { color: var(--primary); background-color: rgba(59, 130, 246, 0.1); }
 
     /* --- Main Content --- */
     main {
@@ -95,14 +82,8 @@
       text-align: center;
     }
 
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
+    .tab-content { display: none; animation: fadeIn 0.3s ease; }
+    .tab-content.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
@@ -117,11 +98,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    p.subtitle {
-      color: var(--text-muted);
-      margin-bottom: 30px;
-      font-size: 1.1rem;
-    }
+    p.subtitle { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; }
 
     /* --- Thumbnail Tool Styles --- */
     .search-box {
@@ -161,8 +138,9 @@
 
     #status { color: #f87171; font-weight: bold; margin-bottom: 20px; }
 
-    #results { display: none; flex-direction: column; gap: 30px; align-items: center; }
+    #results { display: none; justify-content: center; }
 
+    /* Single Card Style */
     .thumb-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -171,21 +149,22 @@
       width: 100%;
       max-width: 900px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      text-align: left;
     }
 
     .thumb-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
-    .thumb-title { font-size: 1.2rem; font-weight: 600; color: #cbd5e1; }
+    .thumb-title { font-size: 1.3rem; font-weight: 600; color: #cbd5e1; }
     .button-group { display: flex; gap: 10px; }
 
     .btn {
-      padding: 10px 20px;
-      font-size: 0.95rem;
+      padding: 12px 24px;
+      font-size: 1rem;
       font-weight: 600;
       border: none;
       border-radius: 8px;
@@ -219,17 +198,8 @@
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
 
-    .coming-soon-box h2 {
-      font-size: 2rem;
-      margin-bottom: 15px;
-      color: var(--primary);
-    }
-
-    .coming-soon-box p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
+    .coming-soon-box h2 { font-size: 2rem; margin-bottom: 15px; color: var(--primary); }
+    .coming-soon-box p { color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; }
 
     @media (max-width: 600px) {
       nav { padding: 0 20px; flex-direction: column; height: auto; padding-bottom: 15px; gap: 15px; }
@@ -243,7 +213,6 @@
   <!-- Navigation Bar -->
   <nav>
     <a href="/" class="logo-container">
-      <!-- To use your actual logo, replace this SVG with: <img src="/static/logo.png" height="32" alt="Logo"> -->
       <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -266,12 +235,12 @@
   <main>
     <!-- Thumbnail Tab -->
     <div id="tab-thumbnail" class="tab-content active">
-      <h1>Download YouTube Thumbnails</h1>
-      <p class="subtitle">Get HD, 4K, and SD thumbnails instantly for free.</p>
+      <h1>Download YouTube Thumbnail</h1>
+      <p class="subtitle">Get the highest quality (HD/4K) thumbnail instantly for free.</p>
       
       <div class="search-box">
         <input id="url" type="url" placeholder="Paste YouTube video link here..." />
-        <button id="search-btn">Get Thumbnails</button>
+        <button id="search-btn">Get Thumbnail</button>
       </div>
       
       <div id="status"></div>
@@ -294,16 +263,8 @@
   <script>
     // --- Tab Switching Logic ---
     function switchTab(tabId, btnElement) {
-      // Hide all tabs
-      document.querySelectorAll('.tab-content').forEach(tab => {
-        tab.classList.remove('active');
-      });
-      // Remove active state from all buttons
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      // Show selected tab and highlight button
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
       document.getElementById('tab-' + tabId).classList.add('active');
       btnElement.classList.add('active');
     }
@@ -323,7 +284,7 @@
       if (!url) return;
       
       searchBtn.disabled = true;
-      statusEl.textContent = "Fetching thumbnails...";
+      statusEl.textContent = "Fetching thumbnail...";
       resultsEl.style.display = 'none';
       resultsEl.innerHTML = '';
 
@@ -340,32 +301,25 @@
         statusEl.textContent = "";
         resultsEl.style.display = 'flex';
 
-        const qualityOrder = [
-          { key: "maxres", name: "Maximum Resolution (HD/4K)" },
-          { key: "sd", name: "Standard Definition (SD)" },
-          { key: "hq", name: "High Quality (HQ)" },
-          { key: "mq", name: "Medium Quality (MQ)" }
-        ];
+        // ONLY get the Maximum Resolution thumbnail
+        const imgUrl = data.thumbnails['maxres'];
+        const videoId = data.video_id;
 
-        qualityOrder.forEach(({ key, name }) => {
-          if (data.thumbnails[key]) {
-            const imgUrl = data.thumbnails[key];
-            const card = document.createElement('div');
-            card.className = 'thumb-card';
-            
-            card.innerHTML = `
-              <div class="thumb-header">
-                <span class="thumb-title">${name}</span>
-                <div class="button-group">
-                  <button class="btn btn-copy" onclick="copyLink('${imgUrl}')">Copy Link</button>
-                  <button class="btn btn-download" onclick="downloadImage('${imgUrl}', '${data.video_id}')">Download</button>
-                </div>
-              </div>
-              <img src="${imgUrl}" alt="${name} thumbnail" onerror="this.parentElement.style.display='none';">
-            `;
-            resultsEl.appendChild(card);
-          }
-        });
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        
+        card.innerHTML = `
+          <div class="thumb-header">
+            <span class="thumb-title">Maximum Resolution (HD/4K)</span>
+            <div class="button-group">
+              <button class="btn btn-copy" onclick="copyLink('${imgUrl}')">Copy Link</button>
+              <button class="btn btn-download" onclick="downloadImage('${imgUrl}', '${videoId}')">Download</button>
+            </div>
+          </div>
+          <img src="${imgUrl}" alt="Thumbnail">
+        `;
+        resultsEl.appendChild(card);
+
       } catch (err) {
         statusEl.textContent = "Error: " + err.message;
       } finally {
@@ -381,7 +335,7 @@
         
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = `thumbnail_${videoId}.jpg`;
+        a.download = `thumbnail_${videoId}.jpg`; // Professional filename
         document.body.appendChild(a);
         a.click();
         a.remove();
