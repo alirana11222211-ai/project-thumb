@@ -5,7 +5,7 @@ from flask import Flask, request, jsonify, render_template
 app = Flask(__name__)
 
 def extract_video_id(url):
-    # This Regex extracts the 11-character ID from any YouTube URL
+    # Regex to extract 11-character YouTube ID
     pattern = r'(?:v=|\/|be\/)([0-9A-Za-z_-]{11})'
     match = re.search(pattern, url)
     if match:
@@ -28,7 +28,7 @@ def get_thumbnails():
     if not video_id:
         return jsonify({"error": "Invalid YouTube link. Make sure it contains a valid Video ID."}), 400
 
-    # Constructing the URLs exactly as you requested using string formatting
+    # The exact URL technique you requested
     base_url = "https://img.youtube.com/vi/"
     
     thumbnails = {
