@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail Downloader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 60px auto; padding: 0 16px; text-align: center; }
+    h1 { font-size: 1.8rem; color: #333; }
+    .row { display: flex; gap: 8px; margin-top: 24px; justify-content: center; }
+    input { flex: 1; max-width: 500px; padding: 14px; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+    button { padding: 14px 24px; font-size: 1rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    button:disabled { background: #94a3b8; }
+    #status { margin-top: 20px; font-size: 0.95rem; color: #dc2626; }
+    
+    #results { display: none; margin-top: 40px; }
+    .thumb-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: left; }
+    .thumb-card img { width: 100%; max-width: 480px; border-radius: 8px; display: block; margin-bottom: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: #ccc; }
+    .thumb-header { display: flex; justify-content: space-between; align-items: center; }
+    .btn-download { background: #16a34a; padding: 10px 20px; font-size: 0.9rem; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-download:hover { background: #15803d; }
+  </style>
+</head>
+<body>
+  <h1>Download YouTube Thumbnails</h1>
+  <p>Paste a video link to get the highest quality thumbnail instantly.</p>
+  
+  <div class="row">
+    <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=pagbqVa7YMQ" />
+    <button id="go">Get Thumbnails</button>
+  </div>
+  
+  <div id="status"></div>
+  <div id="results"></div>
+
+  <script>
+    const urlInput = document.getElementById('url');
+    const goBtn = document.getElementById('go');
+    const statusEl = document.getElementById('status');
+    const resultsEl = document.getElementById('results');
+
+    goBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) return;
+      
+      goBtn.disabled = true;
+      statusEl.textContent = "Fetching thumbnails...";
+      resultsEl.style.display = 'none';
+      resultsEl.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/thumbnails', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed');
+
+        statusEl.textContent = "";
+        resultsEl.style.display = 'block';
+
+        // Render the thumbnails
+        for (const [quality, imgUrl] of Object.entries(data.thumbnails)) {
+          const card = document.createElement('div');
+          card.className = 'thumb-card';
+          
+          card.innerHTML = `
+            <div class="thumb-header">
+              <h3>${quality.toUpperCase()} Quality</h3>
+              <button class="btn-download" onclick="downloadImage('${imgUrl}')">Download</button>
+            </div>
+            <img src="${imgUrl}" alt="${quality} thumbnail" onerror="this.src='https://via.placeholder.com/480x360?text=No+Image+Available'; this.style.opacity='0.5';">
+          `;
+          resultsEl.appendChild(card);
+        }
+      } catch (err) {
+        statusEl.textContent = "Error: " + err.message;
+      } finally {
+        goBtn.disabled = false;
+      }
+    });
+
+    // Function to force download directly from YouTube's CDN
+    async function downloadImage(imageUrl) {
+      try {
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = "youtube_thumbnail.jpg";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(blobUrl);
+      } catch (error) {
+        // Fallback if CORS blocks the fetch
+        window.open(imageUrl, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
